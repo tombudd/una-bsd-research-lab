@@ -13,8 +13,11 @@ This lab computes exact Nagell–Lutz rational torsion groups, $p$-minimal bad-r
 
 ## Epistemic Boundary (Important)
 
-- **This repository does NOT solve the Birch and Swinnerton-Dyer Conjecture for rank $r \ge 2$.**
-- BSD is proved for analytic rank $0$ and $1$ (Gross–Zagier 1986; Kolyvagin 1988) and remains an open Clay Millennium Prize Problem for general elliptic curves of rank $r \ge 2$.
+- **This repository does NOT prove the Birch and Swinnerton-Dyer Conjecture for rank $r \ge 2$.**
+- **Mathematical Status (as of Dec 23, 2026):**
+  - Classical proofs cover analytic rank $0$ and $1$ (Gross–Zagier 1986; Kolyvagin 1988).
+  - On **December 19, 2026**, OpenAI released an 896-page manuscript and ~2.1M-line Lean 4 formalization (`openai/math`, Family 386, using *arithmetic tensor geometry*) claiming proofs of **Weak BSD** (all ranks over $\mathbb{Q}$) and **finiteness of $\mathrm{Ш}$**; MIT's **Andrew Sutherland** independently ran 48/48 kernel and FormalConjectures-aligned comparator checks under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  - **Officially Still Open (Clay Mathematics Institute):** The Clay Mathematics Institute still lists BSD as officially unsolved pending human mathematical peer review of the manuscript and the mandatory 2-year waiting period. Furthermore, **Strong BSD** (the exact leading-coefficient formula benchmarked in this lab across Ranks 0–4) remains distinct from the weak rank-equality claim.
 - Numerical evaluations of $|\mathrm{Ш}(E/\mathbb{Q})|_{\mathrm{analytic}}$ are classified strictly as `SELF_CONTAINED_NUMERICAL_STRONG_BSD_CONSISTENCY_NOT_A_PROOF`.
 - Formal Lean 4 theorems are classified strictly as `COMPUTED_EXACT` for their stated finite arithmetic and algebraic identities.
 
