@@ -1,0 +1,17 @@
+name: Lean 4 Proof Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean4-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run UNA Independent Lean 4 Proof Auditor
+        uses: tombudd/una-lean4-proof-auditor@main
+        with:
+          target: "."
+          summary-only: "true"
