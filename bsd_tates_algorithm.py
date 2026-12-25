@@ -173,10 +173,12 @@ def tates_algorithm_at_prime(a1: int, a2: int, a3: int, a4: int, a6: int, p: int
             if n_roots == 2:
                 # Split multiplicative
                 cp = v_disc
+                ap_bad = 1
             else:
                 # Non-split multiplicative
                 cp = 2 if (v_disc % 2 == 0) else 1
-            return {"p": p, "kodaira": f"I_{v_disc}", "f_p": 1, "c_p": cp, "v_disc_min": v_disc}
+                ap_bad = -1
+            return {"p": p, "kodaira": f"I_{v_disc}", "f_p": 1, "c_p": cp, "a_p": ap_bad, "v_disc_min": v_disc}
 
         # Step 3: Additive reduction; check Type II (p^2 does not divide a6)
         if a6 % (p * p) != 0:
