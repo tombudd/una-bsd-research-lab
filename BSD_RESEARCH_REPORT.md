@@ -79,6 +79,6 @@ Before promotion, the research engine underwent a 4-perspective audit (Red Team 
 
 ## 5. Governance & Epistemic Integrity Notes
 
-- All live promotions inside `/Users/tomstudio/UNA` were executed manually by the Founder with SHA-256 preimage backups (`preimages.json`) and verified via `founder_approval_operations_v0_3.py alignment` (`PASS_ALIGNED`).
+- All live promotions inside `<local-una-workspace>` were executed manually by the Founder with SHA-256 preimage backups (`preimages.json`) and verified via governance alignment (`PASS_ALIGNED`).
 - Task `T-002` was logged in UNA's non-canonical Continuity Vault (`vault_sha256: bc9c6f8470ea...`).
 - No pinned UltraCode enrollment files were mutated, QUIET admission was not reopened, and no external LLM was made a dependency.

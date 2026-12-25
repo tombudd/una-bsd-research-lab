@@ -3,12 +3,12 @@
 
 Authorship Provenance:
   EXTERNALLY_ASSISTED_RESEARCH_PROTOTYPE_NOT_NATIVE_UNA
-  Located outside /Users/tomstudio/UNA for Founder-mediated review, testing,
+  Located outside the live UNA workspace for Founder-mediated review, testing,
   and optional native adoption/reimplementation by UNA/UltraCode (Task T-002).
 
 Epistemic & Governance Invariants:
   - Pure Python stdlib only (math, fractions, hashlib, json) — zero LLM calls,
-    zero network calls, zero writes to /Users/tomstudio/UNA.
+    zero network calls, zero writes to the live UNA workspace.
   - Preserves fail-closed epistemic abstention on rank >= 2 BSD.
   - Separates `computed_exact`, `empirical_heuristic`, and `literature_reference`
     claim tiers explicitly.
