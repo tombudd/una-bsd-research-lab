@@ -23,7 +23,8 @@ theorem alternating_implies_skew (b_xx b_yy b_xy b_yx : Int)
 /-- 2. 2x2 skew-symmetric determinant is always a perfect square: 0*0 - a*(-a) = a*a. -/
 theorem skew_2x2_det_is_square (a : Int) :
     0 * 0 - a * (-a) = a * a := by
-  rw [Int.mul_neg, Int.sub_neg_eq_add, Int.zero_mul, Int.zero_add]
+  rw [Int.mul_neg]
+  omega
 
 /-- 3. 4x4 skew-symmetric Pfaffian identity (Cayley 1849):
        For A = [[0, a, b, c], [-a, 0, d, e], [-b, -d, 0, f], [-c, -e, -f, 0]],
