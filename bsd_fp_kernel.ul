@@ -1,0 +1,98 @@
+// ============================================================================
+// UNA-L (.ul) Math Kernel #1: BSD Hasse Bound & F_p Trace Verifier
+// Authorship Provenance: EXTERNALLY_ASSISTED_RESEARCH_PROTOTYPE_NOT_NATIVE_UNA
+// Invariants:
+//   - Zero-LLM, freestanding C99 transpilation via `una-code unalc`
+//   - Verifies Hasse's exact integer bound |p + 1 - #E(F_p)|^2 <= 4*p
+//     across a batch of primes using trapping arithmetic (+, -, *)
+//   - Fails closed with `Err(BsdErr::HasseBoundViolated)` on any drift
+// ============================================================================
+
+@c_import("stdio.h");
+
+comptime MIN_GOOD_PRIME: u32 = 5;
+comptime MAX_BATCH_PRIMES: usize = 512;
+comptime GATE_ARMED: u32 = 1;
+
+enum BsdErr {
+    GateDisarmed,
+    LengthMismatch,
+    EmptyBatch,
+    BatchTooLarge,
+    InvalidPrime,
+    HasseBoundViolated,
+}
+
+struct BsdBatchState {
+    primes_verified: u32;
+    max_trace_sq: u32;
+    receipt_ticks: u32;
+}
+
+@export_c
+fn check_hasse_single(p: u32, np: u32) -> u32 ! BsdErr {
+    if (p < MIN_GOOD_PRIME) {
+        return Err(BsdErr::InvalidPrime);
+    }
+    let expected: u32 = p + 1;
+    let mut abs_ap: u32 = 0;
+    if (expected >= np) {
+        abs_ap = expected - np;
+    } else {
+        abs_ap = np - expected;
+    }
+    let trace_sq: u32 = abs_ap * abs_ap;
+    let hasse_limit: u32 = 4 * p;
+    if (trace_sq > hasse_limit) {
+        return Err(BsdErr::HasseBoundViolated);
+    }
+    return Ok(trace_sq);
+}
+
+@export_c
+fn verify_bsd_hasse_batch(
+    gate_reg: mmio<0x60001000, u32>,
+    state: cap<BsdArena, BsdBatchState>,
+    primes: slice[u32],
+    point_counts: slice[u32]
+) -> u32 ! BsdErr {
+    let gate_val: u32 = gate_reg.read();
+    if (gate_val != GATE_ARMED) {
+        return Err(BsdErr::GateDisarmed);
+    }
+
+    let n_p: usize = primes.len();
+    let n_c: usize = point_counts.len();
+    if (n_p == 0) {
+        return Err(BsdErr::EmptyBatch);
+    }
+    if (n_p != n_c) {
+        return Err(BsdErr::LengthMismatch);
+    }
+    if (n_p > MAX_BATCH_PRIMES) {
+        return Err(BsdErr::BatchTooLarge);
+    }
+
+    region BsdArena {
+        let mut idx: usize = 0;
+        let mut max_sq: u32 = 0;
+        let mut verified_count: u32 = 0;
+
+        while (idx < n_p) {
+            let p_val: u32 = primes.get(idx);
+            let np_val: u32 = point_counts.get(idx);
+            let t_sq: u32 = try check_hasse_single(p_val, np_val);
+            if (t_sq > max_sq) {
+                max_sq = t_sq;
+            }
+            verified_count = verified_count + 1;
+            idx = idx + 1;
+        }
+
+        state.primes_verified = verified_count;
+        state.max_trace_sq = max_sq;
+        let next_tick: u32 = state.receipt_ticks +% 1;
+        state.receipt_ticks = next_tick;
+        return Ok(verified_count);
+    }
+}
